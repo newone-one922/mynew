@@ -1,0 +1,21 @@
+class Employee:
+    def __init__(self, basic_salary):
+        self.basic_salary = basic_salary
+    def calculate_salary(self):
+        return self.basic_salary
+class Manager(Employee):
+    def __init__(self, basic_salary, allowance, bonus):
+        super().__init__(basic_salary)
+        self.allowance = allowance
+        self.bonus = bonus
+    def calculate_salary(self):
+        basic = super().calculate_salary()
+        return basic + self.allowance + self.bonus
+basic = float(input("Employee basic salary: "))
+employee = Employee(basic)
+basic = float(input("Manager basic salary: "))
+allowance = float(input("Manager special allowance: "))
+bonus = float(input("Manager bonus: "))
+manager = Manager(basic, allowance, bonus)
+print("Employee salary:", employee.calculate_salary())
+print("Manager salary:", manager.calculate_salary()) 
