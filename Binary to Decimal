@@ -1,0 +1,46 @@
+#include <stdio.h>
+
+int stack[32];
+int top = -1;
+
+// Push operation
+void push(int x) {
+    top++;
+    stack[top] = x;
+}
+
+// Pop operation
+int pop() {
+    return stack[top--];
+}
+
+int main() {
+    int n, rem;
+
+    printf("Enter decimal number: ");
+    scanf("%d", &n);
+
+    if (n < 0) {
+        printf("Enter a non-negative number");
+        return 0;
+    }
+
+    if (n == 0) {
+        printf("Binary number = 0");
+        return 0;
+    }
+
+    while (n > 0) {
+        rem = n % 2;
+        push(rem);
+        n = n / 2;
+    }
+
+    printf("Binary number = ");
+
+    while (top != -1) {
+        printf("%d", pop());
+    }
+
+    return 0;
+}
